@@ -1,17 +1,23 @@
 from db_connection import DbConnection
-from repository.user_repository import UserRepository
+from InquirerPy import inquirer
+import login
+import create_user
 
 connection = DbConnection()
 connection.insert_test_data()
 
-username = input("Enter your username: ")
-password = input("Enter your password: ")
+action_map = {
+    "Create user": "create_user",
+    "Login": "login",
+    "Exit": "exit"
+}
+choice = inquirer.select(message="Choice action", choices=action_map.keys()).execute()
 
-user_repository = UserRepository(connection.cursor, connection.conn)
-
-user = user_repository.get_user(
-    username,
-    password
-)
-
-print(user)
+match action_map[choice]:
+    case "login":
+        login.login(connection)
+    case "create_user":
+        create_user.create_user(connection)
+    case "exit":
+        print("Byee!")
+        quit()

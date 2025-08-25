@@ -1,7 +1,8 @@
 import re
+from util.mail import is_invalid_email
 
 class User:
-    def __init__(self, username: str, email: str, password: str, user_id: int | None = None):
+    def __init__(self, user_id: int, username: str, email: str, password: str):
         self._user_id = user_id
         self._email = email
         self._username = username
@@ -35,7 +36,7 @@ class User:
         if not email:
             return ValueError("email can not be empty")
 
-        if not re.match(r"^[\w\.-]+@[\w\.-]+\.\w+$", email):
+        if is_invalid_email(email):
             raise ValueError(f"Invalid email address: {email}")
 
         return self
