@@ -1,6 +1,7 @@
 from db_connection import DbConnection
 from InquirerPy import inquirer
 import login
+import create_user
 
 connection = DbConnection()
 connection.insert_test_data()
@@ -12,13 +13,11 @@ action_map = {
 }
 choice = inquirer.select(message="Choice action", choices=action_map.keys()).execute()
 
-action = action_map[choice]
-
-match action:
+match action_map[choice]:
     case "login":
         login.login(connection)
     case "create_user":
-        print("create user")
+        create_user.create_user(connection)
     case "exit":
         print("Byee!")
         quit()
